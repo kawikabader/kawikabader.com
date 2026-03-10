@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .icon { fill: #09090b; }
+    @media (prefers-color-scheme: dark) {
+      .icon { fill: #fafafa; }
+    }
+  </style>
+  <text class="icon" x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-size="22" font-weight="700" font-family="system-ui, sans-serif">K</text>
+</svg>

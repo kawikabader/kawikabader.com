@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base title="Projects" description="Things I've built — apps, tools, and experiments.">
+  <section class="py-24 sm:py-32">
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Projects</h1>
+    <p class="mt-4 text-lg text-zinc-500 dark:text-zinc-400">Things I've built.</p>
+  </section>
+
+  <section class="pb-24">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {projects.map((project) => (
+        <ProjectCard
+          title={project.data.title}
+          description={project.data.description}
+          tags={project.data.tags}
+          url={project.data.url}
+          repo={project.data.repo}
+          pubDate={project.data.pubDate}
+          id={project.id}
+        />
+      ))}
+    </div>
+  </section>
+</Base>

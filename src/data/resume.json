@@ -1,0 +1,55 @@
+{
+  "basics": {
+    "name": "Kawika Bader",
+    "label": "Developer & Designer",
+    "email": "ekbader@gmail.com",
+    "url": "https://kawikabader.com",
+    "summary": "Full-stack developer and designer building thoughtful, performant experiences for the web.",
+    "location": "United States",
+    "profiles": [
+      { "network": "GitHub", "url": "https://github.com/kawikabader" },
+      { "network": "LinkedIn", "url": "https://linkedin.com/in/kawikabader" }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Your Company",
+      "role": "Senior Developer",
+      "startDate": "2023-01",
+      "endDate": null,
+      "description": "Building and shipping web applications with modern tooling.",
+      "highlights": [
+        "Led development of key product features",
+        "Improved performance and developer experience"
+      ],
+      "skills": ["TypeScript", "React", "Node.js"]
+    },
+    {
+      "company": "Previous Company",
+      "role": "Full-Stack Developer",
+      "startDate": "2020-06",
+      "endDate": "2022-12",
+      "description": "Developed full-stack web applications and internal tools.",
+      "highlights": [
+        "Built and maintained customer-facing applications",
+        "Collaborated across design and engineering teams"
+      ],
+      "skills": ["JavaScript", "Python", "PostgreSQL"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Your University",
+      "area": "Computer Science",
+      "degree": "Bachelor of Science",
+      "startDate": "2016",
+      "endDate": "2020"
+    }
+  ],
+  "skills": {
+    "Languages": ["TypeScript", "JavaScript", "Python", "HTML", "CSS"],
+    "Frameworks": ["React", "Astro", "Node.js", "Tailwind CSS"],
+    "Tools": ["Git", "GitHub Actions", "Figma", "VS Code"],
+    "Platforms": ["Vercel", "AWS", "GitHub Pages"]
+  }
+}

@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<Base title={project.data.title} description={project.data.description}>
+  <article class="py-24 sm:py-32">
+    <header class="mb-12">
+      <a href="/projects" class="text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors duration-200 mb-6 inline-block">
+        &larr; All Projects
+      </a>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        {project.data.title}
+      </h1>
+      <p class="mt-4 text-lg text-zinc-500 dark:text-zinc-400">{project.data.description}</p>
+      <div class="flex flex-wrap gap-2 mt-6">
+        {project.data.tags.map((tag: string) => (
+          <span class="px-2 py-1 text-xs font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded-md">
+            {tag}
+          </span>
+        ))}
+      </div>
+      {(project.data.url || project.data.repo) && (
+        <div class="flex gap-4 mt-6">
+          {project.data.url && (
+            <a href={project.data.url} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
+              Live Site &nearr;
+            </a>
+          )}
+          {project.data.repo && (
+            <a href={project.data.repo} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
+              Source Code &nearr;
+            </a>
+          )}
+        </div>
+      )}
+    </header>
+    <div class="prose prose-zinc dark:prose-invert max-w-none">
+      <Content />
+    </div>
+  </article>
+</Base>

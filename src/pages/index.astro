@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Kawika Bader',
+  url: 'https://kawikabader.com',
+  jobTitle: 'Developer & Designer',
+  sameAs: [
+    'https://github.com/kawikabader',
+    'https://linkedin.com/in/kawikabader',
+  ],
+};
+
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Kawika Bader',
+  url: 'https://kawikabader.com',
+};
+---
+<Base title="Home">
+  <JsonLd schema={personSchema} />
+  <JsonLd schema={siteSchema} />
+
+  <section class="py-24 sm:py-32">
+    <h1 class="text-5xl sm:text-7xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+      Kawika Bader
+    </h1>
+    <p class="mt-6 text-xl sm:text-2xl text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
+      Developer & designer building thoughtful, performant experiences for the web.
+    </p>
+    <div class="mt-10 flex gap-4">
+      <a href="/projects" class="px-6 py-3 bg-zinc-900 dark:bg-zinc-50 text-zinc-50 dark:text-zinc-900 rounded-xl font-medium text-sm hover:bg-zinc-700 dark:hover:bg-zinc-300 transition-colors duration-200">
+        View Projects
+      </a>
+      <a href="/resume" class="px-6 py-3 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-50 rounded-xl font-medium text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
+        Resume
+      </a>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section class="pb-24">
+      <h2 class="text-2xl font-bold text-zinc-900 dark:text-zinc-50 mb-8">Featured Projects</h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        {projects.map((project) => (
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            tags={project.data.tags}
+            url={project.data.url}
+            repo={project.data.repo}
+            pubDate={project.data.pubDate}
+            id={project.id}
+          />
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <a href="/projects" class="text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors duration-200">
+          View all projects &rarr;
+        </a>
+      </div>
+    </section>
+  )}
+</Base>
